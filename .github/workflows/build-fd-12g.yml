@@ -26,7 +26,7 @@ jobs:
           chmod +x device/build/tools/uefiextract/uefiextract
       - name: Install EDK II LLVM toolchain
         run: |
-          sudo apt-get install -qq -y llvm lld clang >/dev/null
+          sudo apt-get install -qq -y llvm lld clang device-tree-compiler >/dev/null
           LLVM=$(ls -d /usr/lib/llvm-*/bin | sort -V | tail -1)
           echo "$LLVM" >> "$GITHUB_PATH"
       - name: Build firmware FD
