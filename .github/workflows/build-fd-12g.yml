@@ -23,6 +23,11 @@ jobs:
           echo "built binary: $BIN"
           cp "$BIN" device/build/tools/uefiextract/uefiextract
           chmod +x device/build/tools/uefiextract/uefiextract
+      - name: Install EDK II LLVM toolchain
+        run: |
+          sudo apt-get install -qq -y llvm lld clang >/dev/null
+          LLVM=$(ls -d /usr/lib/llvm-*/bin | sort -V | tail -1)
+          echo "$LLVM" >> "$GITHUB_PATH"
       - name: Build firmware FD
         working-directory: UniXNU
         run: |
