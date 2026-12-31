@@ -29,7 +29,20 @@ jobs:
           sudo apt-get install -qq -y llvm lld clang device-tree-compiler >/dev/null
           LLVM=$(ls -d /usr/lib/llvm-*/bin | sort -V | tail -1)
           echo "$LLVM" >> "$GITHUB_PATH"
-      - name: Build firmware FD
+      - name: Build firmware FD (pass 1: prepare tree and vendor firmware)
+        working-directory: UniXNU
+        continue-on-error: true
+        run: |
+          ./unixnu build firmware -D ../device --uefi ../uefi-sheng
+      - name: Install Linux UEFIExtract into prepared tree
+        run: |
+          TARGET=$(find UniXNU/out -path "*/tree/build/tools/uefiextract/uefiextract" | head -1)
+          echo "tree tool target: $TARGET"
+          test -n "$TARGET"
+          cp device/build/tools/uefiextract/uefiextract "$TARGET"
+          chmod +x "$TARGET"
+          ls -la "$TARGET"
+      - name: Build firmware FD (pass 2: real build)
         working-directory: UniXNU
         run: |
           ./unixnu build firmware -D ../device --uefi ../uefi-sheng
