@@ -19,7 +19,9 @@ jobs:
           cmake -S uefitool/UEFIExtract -B uefitool/build-uefiextract -DCMAKE_BUILD_TYPE=Release
           cmake --build uefitool/build-uefiextract -j4
           mkdir -p device/build/tools/uefiextract
-          cp uefitool/build-uefiextract/UEFIExtract device/build/tools/uefiextract/uefiextract
+          BIN=$(find uefitool/build-uefiextract -name "UEFIExtract" -o -name "uefiextract" | head -1)
+          echo "built binary: $BIN"
+          cp "$BIN" device/build/tools/uefiextract/uefiextract
           chmod +x device/build/tools/uefiextract/uefiextract
       - name: Build firmware FD
         working-directory: UniXNU
