@@ -1,0 +1,36 @@
+name: Build sheng UEFI FD (12G dynamic memory map)
+on:
+  workflow_dispatch: {}
+jobs:
+  fd:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Clone sources
+        run: |
+          git clone https://github.com/zus12873/UniXNU.git UniXNU
+          git -C UniXNU checkout 716bf7aa7ca58e9b3483d4f2b3bf3841b6c5daaa
+          git clone https://github.com/songJJJJ-yu/UniXNU-sheng.git device
+          git clone https://github.com/zus12873/uefi-sheng.git uefi-sheng
+          git -C uefi-sheng checkout ec496e3ff2d4edf7df3fb06800397f44d776820c
+      - name: Build Linux UEFIExtract (preflight tool)
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -qq -y cmake g++ git python3 python3-pip >/dev/null
+          git clone --depth 1 --branch A76 https://github.com/LongSoft/UEFITool.git uefitool
+          cmake -S uefitool/UEFIExtract -B uefitool/build-uefiextract -DCMAKE_BUILD_TYPE=Release
+          cmake --build uefitool/build-uefiextract -j4
+          mkdir -p device/build/tools/uefiextract
+          cp uefitool/build-uefiextract/UEFIExtract device/build/tools/uefiextract/uefiextract
+          chmod +x device/build/tools/uefiextract/uefiextract
+      - name: Build firmware FD
+        working-directory: UniXNU
+        run: |
+          ./unixnu build firmware -D ../device --uefi ../uefi-sheng
+      - name: Show FD result
+        run: |
+          find uefi-sheng/Build -name "SILICIUM_UEFI.fd" -exec ls -la {} \; -exec sha256sum {} \;
+      - name: Upload FD
+        uses: actions/upload-artifact@v4
+        with:
+          name: sheng-fd-12gfix
+          path: uefi-sheng/Build/shengPkg/DEBUG_CLANGPDB/FV/SILICIUM_UEFI.fd
+          if-no-files-found: error
