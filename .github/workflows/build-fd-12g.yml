@@ -33,7 +33,7 @@ jobs:
         working-directory: UniXNU
         continue-on-error: true
         run: |
-          ./unixnu build firmware -D ../device --uefi ../uefi-sheng --target RELEASE
+          ./unixnu build firmware -D ../device --uefi ../uefi-sheng
       - name: Install Linux UEFIExtract into prepared tree
         run: |
           TARGET=$(find UniXNU/out -path "*/tree/build/tools/uefiextract/uefiextract" | head -1)
@@ -45,7 +45,7 @@ jobs:
       - name: Build firmware FD - pass 2 real build
         working-directory: UniXNU
         run: |
-          ./unixnu build firmware -D ../device --uefi ../uefi-sheng --target RELEASE
+          ./unixnu build firmware -D ../device --uefi ../uefi-sheng
       - name: Dump build logs on failure
         if: always()
         run: |
@@ -59,6 +59,6 @@ jobs:
       - name: Upload FD
         uses: actions/upload-artifact@v4
         with:
-          name: sheng-fd-12gfix-release
-          path: uefi-sheng/Build/shengPkg/RELEASE_CLANGPDB/FV/SILICIUM_UEFI.fd
+          name: sheng-fd-12gfix-mailbox
+          path: uefi-sheng/Build/shengPkg/DEBUG_CLANGPDB/FV/SILICIUM_UEFI.fd
           if-no-files-found: error
