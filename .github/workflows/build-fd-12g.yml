@@ -12,7 +12,7 @@ jobs:
           git clone https://github.com/zus12873/UniXNU-sheng.git device
           git -C device checkout 367aba21016358c0ad2ce2d08fef32a514ab0136
           git clone -b huanmeng/main https://github.com/songJJJJ-yu/uefi-sheng.git uefi-sheng
-          git -C uefi-sheng checkout edae97ba13a1ef5461ed5b1dd78daac984e7f9c1
+          git -C uefi-sheng checkout 6ce77596c74510b60e39b9541deafc9606228724
       - name: Patch UniXNU RamDiskDxe for embedded payload mailbox
         run: |
           curl -sL https://raw.githubusercontent.com/songJJJJ-yu/UniXNU-sheng/main/patches/UniXNURamDiskDxe.c -o UniXNU/package/UniXNUPkg/Driver/UniXNURamDiskDxe/UniXNURamDiskDxe.c
@@ -63,6 +63,6 @@ jobs:
       - name: Upload FD
         uses: actions/upload-artifact@v4
         with:
-          name: sheng-fd-12gfix-mailbox
+          name: sheng-fd-12gfix-v4
           path: uefi-sheng/Build/shengPkg/DEBUG_CLANGPDB/FV/SILICIUM_UEFI.fd
           if-no-files-found: error
