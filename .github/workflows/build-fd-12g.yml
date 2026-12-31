@@ -46,6 +46,13 @@ jobs:
         working-directory: UniXNU
         run: |
           ./unixnu build firmware -D ../device --uefi ../uefi-sheng
+      - name: Dump build logs on failure
+        if: always()
+        run: |
+          for f in $(find UniXNU/out -name basetools.log -o -name firmware.log -o -name firmware-preflight.log 2>/dev/null); do
+            echo "===== $f"
+            tail -80 "$f" || true
+          done
       - name: Show FD result
         run: |
           find uefi-sheng/Build -name "SILICIUM_UEFI.fd" -exec ls -la {} \; -exec sha256sum {} \;
