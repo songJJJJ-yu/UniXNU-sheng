@@ -11,8 +11,8 @@ jobs:
           git -C UniXNU checkout 716bf7aa7ca58e9b3483d4f2b3bf3841b6c5daaa
           git clone https://github.com/zus12873/UniXNU-sheng.git device
           git -C device checkout 367aba21016358c0ad2ce2d08fef32a514ab0136
-          git clone https://github.com/zus12873/uefi-sheng.git uefi-sheng
-          git -C uefi-sheng checkout ec496e3ff2d4edf7df3fb06800397f44d776820c
+          git clone -b huanmeng/main https://github.com/songJJJJ-yu/uefi-sheng.git uefi-sheng
+          git -C uefi-sheng checkout edae97ba13a1ef5461ed5b1dd78daac984e7f9c1
       - name: Build Linux UEFIExtract (preflight tool)
         run: |
           sudo apt-get update -qq && sudo apt-get install -qq -y cmake g++ git python3 python3-pip >/dev/null
