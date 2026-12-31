@@ -155,8 +155,8 @@ jobs:
       - name: Check out firmware sources
         uses: actions/checkout@v4
         with:
-          repository: UniXNU/uefi-sheng
-          ref: ${{ steps.refs.outputs.uefi_ref }}
+          repository: zus12873/uefi-sheng
+          ref: ec496e3ff2d4edf7df3fb06800397f44d776820c
           path: uefi-sheng
           submodules: false
       - uses: actions/setup-python@v5
